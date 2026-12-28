@@ -44,6 +44,7 @@ jobs:
 
       - name: Verify static output
         shell: bash
+        working-directory: zudoku-docs
         run: |
           set -euo pipefail
           site="dist/ai-article-platform"
