@@ -1,0 +1,30 @@
+---
+title: External Interface Requirements
+---
+
+## User Interfaces
+
+- **Main page:** Presents article recommendations and provides access to the article collection.
+- **Registration and authentication:** Supports account creation and sign-in, including sign-in through Google or GitHub.
+- **Personal and author profiles:** The personal profile presents the authenticated user’s profile information, published articles, drafts, liked articles, followers, and followed authors. Public author profiles present profile information, published articles, followers, and followed authors.
+- **Article creation and editing:** Allows authenticated users to create, edit, save, and publish their own articles and manage associated images.
+- **Individual article page:** Presents a published article and provides access to article actions, including likes and the author profile.
+- **Article search:** Allows users to browse published articles and search by title or semantic similarity.
+- **AI Advisor:** Provides a conversational interface for asking questions and receiving AI-generated responses informed by platform content.
+- **Article AI Assistant:** Provides an authenticated user with a chat interface associated with an article and supports the available response modes.
+
+## Software Interfaces
+
+- **Google Identity:** Supports external sign-in. The platform exchanges authentication information and receives identity and profile information needed to establish a user account.
+- **GitHub OAuth:** Supports external sign-in. The platform exchanges OAuth authorization information and receives identity and profile information needed to establish a user account.
+- **Google Cloud Storage:** Stores media files. The platform transfers files for storage and receives a URL identifying the stored resource; it can also request file deletion.
+- **Vertex AI Gemini:** Supports AI-generated responses for the AI Advisor and Article AI Assistant, and generates short article descriptions used internally. The platform sends prompts and relevant text and receives generated text.
+- **Vertex AI Embeddings:** Supports semantic search, recommendations, and retrieval of relevant content for the AI Advisor. The platform sends text for vectorization and receives vector representations used by these functions.
+
+## Communication Interfaces
+
+- The browser-based client and backend services communicate over HTTP using REST-style APIs.
+- API requests and responses carrying structured application data use JSON.
+- External sign-in uses OAuth 2.0 flows with Google Identity and GitHub OAuth.
+- Authenticated API requests use JWTs to convey the user’s authentication claims.
+- Media uploads use multipart file transfers. The platform exchanges stored-file URLs when associating media with profiles or articles.

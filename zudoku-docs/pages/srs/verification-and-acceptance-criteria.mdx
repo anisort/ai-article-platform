@@ -1,0 +1,35 @@
+---
+title: Verification and Acceptance Criteria
+---
+
+## Testing Approach
+
+System verification combines the following testing approaches:
+
+- **Unit testing** of individual components and business logic.
+- **Integration testing** of backend services, data access, and interactions between services.
+- **End-to-end testing** of the main user scenarios across the client and backend.
+- **Manual verification** of user interfaces and AI-generated functionality where automated checks cannot adequately assess results.
+
+## Functional Acceptance Criteria
+
+| Functional Area | Acceptance Criteria |
+| --- | --- |
+| Authentication and Account Management | A guest can create an account and sign in using a supported method; an authenticated user can sign out. |
+| User Profile Management | Users can view the appropriate author or personal profile information; an authenticated user can update their profile and avatar and access personal drafts and liked articles. |
+| Article Management | An authenticated user can create, save, publish, edit, and delete their own articles and manage their images. Published articles are available to all users, while unpublished articles remain accessible only to their owners. |
+| Social Interaction | An authenticated user can add and remove a like on a published article and follow or unfollow an author; the displayed state reflects each change. |
+| Article Search | Users can find published articles by title and by semantic similarity to a query. |
+| Recommendation System | Users receive popular and recent published articles; authenticated users also receive recommendations informed by liked articles, supplemented with popular and recent content. |
+| AI Advisor | Users can exchange messages with the AI Advisor, receive responses informed by relevant platform content, and continue a conversation with its context maintained across messages. |
+| Article AI Assistant | An authenticated user can create and revisit chats associated with an article, exchange messages, and select the thinking, code, or precise response mode. Responses use article-specific context as established in the SRS design. |
+
+## Non-Functional Verification
+
+| Quality Attribute | Verification Approach |
+| --- | --- |
+| Performance | Evaluate search and recommendation request processing, resource utilization, and the effectiveness of caching in reducing repeated database and AI service operations. |
+| Security | Verify authentication and authorization behavior, protection of personal data, and denial of access to personal content and account functions for unauthorized users. |
+| Usability | Manually review registration, sign-in, navigation, and article discovery workflows for clarity and convenience. |
+| Scalability | Assess the architecture’s ability to accommodate growth in users, articles, and workloads, including independent scaling of system components. |
+| Maintainability | Review separation of responsibilities and assess whether existing functionality can be modified and extended without unnecessary impact on unrelated components. |

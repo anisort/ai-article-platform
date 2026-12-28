@@ -1,0 +1,104 @@
+﻿name: Deploy SRS documentation to GitHub Pages
+
+on:
+  push:
+    branches:
+      - docs/srs-documentation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/docs/srs-documentation'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: zudoku-docs/package-lock.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install documentation dependencies
+        run: npm ci
+        working-directory: zudoku-docs
+
+      - name: Build documentation
+        run: npm run build
+        working-directory: zudoku-docs
+
+      - name: Verify static output
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="dist/ai-article-platform"
+          test -s "$site/index.html"
+          test ! -e "$site/source-materials"
+          test ! -e "$site/CHAT_CONTEXT.md"
+          test ! -e "$site/node_modules"
+          if find "$site" -type f \( -name '.env*' -o -name '*.env' -o -name '*.env.*' -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.pfx' -o -name '*.secret' -o -name '*.tmp' -o -name '*.temp' \) -print -quit | grep -q .; then
+            echo "Private or temporary files found in Pages output" >&2
+            exit 1
+          fi
+          grep -q 'window.location.href="/ai-article-platform/srs/introduction"' "$site/index.html"
+          for page in \
+            introduction \
+            overall-description \
+            functional-requirements \
+            external-interface-requirements \
+            non-functional-requirements \
+            data-requirements \
+            design-and-implementation-constraints \
+            verification-and-acceptance-criteria \
+            appendices; do
+            test -s "$site/srs/$page.html"
+          done
+          for asset in \
+            logo-light.svg \
+            logo-dark.svg \
+            banner.svg \
+            banner-dark.svg \
+            diagrams/use-case.png \
+            diagrams/components.png \
+            diagrams/deployment.png; do
+            test -s "$site/$asset"
+          done
+          for diagram in use-case components deployment; do
+            grep -q "/ai-article-platform/diagrams/$diagram.png" "$site/srs/appendices.html"
+          done
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: zudoku-docs/dist/ai-article-platform
+
+  deploy:
+    if: github.ref == 'refs/heads/docs/srs-documentation'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+

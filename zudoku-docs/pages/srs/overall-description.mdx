@@ -1,0 +1,41 @@
+---
+title: Overall Description
+---
+
+## Product Perspective
+
+The AI Article Platform is an independent web-based blogging platform focused on programming and software development. Users access it through a browser-based client, which exchanges requests with backend services and presents the returned content and features. The backend is organized as microservices responsible for authentication and accounts, articles, AI-assisted functions, and file storage. A gateway routes requests between the client and backend services. The platform also relies on external identity providers, AI services, and cloud storage for media.
+
+## Product Functions
+
+The platform provides the following high-level functional areas:
+
+- **Authentication and account management:** Registration, sign-in, and sign-out, including username and password and external sign-in through Google or GitHub.
+- **User profile management:** Viewing and updating a profile, including its avatar; viewing personal drafts and liked articles; and viewing followers and followed authors, as well as author profiles.
+- **Article and personal blog management:** Creating, editing, publishing, saving, and deleting a user’s own articles, including drafts.
+- **Public article browsing:** Browsing article listings and viewing individual published articles.
+- **Likes and author subscriptions:** Liking and removing likes from articles, and following or unfollowing authors.
+- **Article search:** Finding articles by title or through semantic search.
+- **Article recommendations:** Presenting popular and recent articles, with personalized recommendations for authenticated users.
+- **AI Advisor:** Asking questions and receiving AI-generated responses informed by relevant platform content.
+- **Article AI Assistant:** Interacting with an AI assistant in the context of an individual article.
+
+## User Classes and Characteristics
+
+- **System User:** A generalized conceptual actor for capabilities common to users, such as browsing articles, viewing author profiles, searching, accessing general recommendations, and using the AI Advisor. It is not a separate authorization role; Guest and Authenticated User specialize this actor.
+- **Guest:** A user who has not authenticated. A guest can use the common browsing and discovery capabilities and can register or sign in. Guest access does not include functions reserved for authenticated users, such as managing personal articles or a profile.
+- **Authenticated User:** A user who has successfully authenticated. In addition to common user capabilities, an authenticated user can manage their own articles and profile, like articles, subscribe to authors, receive personalized recommendations, and use the Article AI Assistant.
+
+The conceptual design also identifies external systems as actors: Google Identity and GitHub OAuth support external sign-in; Google Cloud Storage stores media; and Vertex AI Gemini and Vertex AI Embeddings support AI-assisted capabilities. These are service actors and dependencies, not human user classes or authorization roles.
+
+## Operating Environment
+
+The client is a browser-based single-page application implemented with Angular. It communicates with backend services through HTTP APIs, with Nginx serving as the reverse proxy and gateway in the described deployment.
+
+The backend consists of four application services: authentication, articles, LLM-based functionality, and file storage. The application and supporting infrastructure are defined as Docker containers. The deployment includes PostgreSQL data stores for authentication, articles, and LLM/vector data, a PostgreSQL pgvector extension for vector operations, and Redis for caching. External integrations include Google and GitHub identity services, Google Vertex AI Gemini and embeddings, and Google Cloud Storage.
+
+## Assumptions and Dependencies
+
+**Assumptions:** Users access the platform through a browser and have network connectivity to the deployed client and services.
+
+**Dependencies:** Platform operation depends on the availability and correct configuration of its backend microservices, PostgreSQL databases, Redis, and the Nginx gateway. External sign-in depends on Google Identity and GitHub OAuth; AI-assisted functions depend on Vertex AI Gemini and embeddings; media storage depends on Google Cloud Storage. The containerized deployment depends on Docker and the configured container network.

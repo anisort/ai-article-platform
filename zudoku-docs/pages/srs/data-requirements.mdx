@@ -1,0 +1,31 @@
+---
+title: Data Requirements
+---
+
+## Logical Data Model
+
+| Entity | Description |
+| --- | --- |
+| `users` | Stores user account and profile information. A user may author articles, like articles, and follow other users. |
+| `articles` | Stores programming blog articles and their publication state. Each article is associated with its author in `users`. |
+| `article_like` | Records a user’s like of an article and its creation time. It links `users` and `articles`. |
+| `user_follow` | Records a follower-to-followed-user relationship between two `users`. |
+| `article_image` | Stores references to media associated with an article and links each reference to `articles`. The media files are stored externally. |
+| `vector_store` | Stores article text, metadata, and vector representations used for semantic search, recommendations, and AI content retrieval. Its metadata associates vectors with `articles`. |
+| `article_assistant_chat` | Stores a chat associated with an article. The supplied logical model links each chat to `articles` but does not define a relationship to `users`. |
+| `article_assistant_message` | Stores messages belonging to an `article_assistant_chat`, including message role, content, and creation time. |
+| `spring_ai_chat_memory` | Stores conversational memory for AI interactions, including conversation identifiers and message data. |
+
+## Data Storage
+
+User accounts, profile information, and author subscriptions are stored by the authentication service. Articles, likes, and article image references are stored by the article service. The LLM service stores vector representations, Article AI Assistant chats and messages, and AI Advisor conversation memory. These responsibilities use separate PostgreSQL databases; the LLM data store uses pgvector for vector representations.
+
+Media files are stored in Google Cloud Storage. Profile and article data retain references to stored media. Redis is used as a cache for selected search and recommendation results; it is distinct from the persistent service data stores.
+
+## Data Integrity
+
+- Usernames and email addresses shall be unique across user accounts.
+- Each article shall be associated with one author. Each like shall link one user with one article, and each follow relationship shall link two different users.
+- Each Article AI Assistant message shall belong to one chat, and each chat shall be associated with one article.
+- Each article vector representation shall correspond to its associated article and reflect its current content.
+- Each article media reference shall identify a media resource associated with that article.
