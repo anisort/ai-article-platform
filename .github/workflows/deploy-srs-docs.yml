@@ -1,4 +1,4 @@
-﻿name: Deploy SRS documentation to GitHub Pages
+name: Deploy SRS documentation to GitHub Pages
 
 on:
   push:
@@ -59,12 +59,12 @@ jobs:
           grep -q 'window.location.href="/ai-article-platform/srs/introduction"' "$site/index.html"
           for page in \
             introduction \
-            overall-description \
+            general-description \
             functional-requirements \
-            external-interface-requirements \
+            interface-requirements \
             non-functional-requirements \
             data-requirements \
-            design-and-implementation-constraints \
+            design-constraints \
             verification-and-acceptance-criteria \
             appendices; do
             test -s "$site/srs/$page.html"
@@ -102,4 +102,3 @@ jobs:
       - name: Deploy GitHub Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
-

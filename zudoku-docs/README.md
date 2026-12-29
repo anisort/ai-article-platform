@@ -2,6 +2,18 @@
 
 This directory contains the local Zudoku documentation site for the AI Article Platform Software Requirements Specification.
 
+## SRS structure
+
+1. Introduction
+2. General Description
+3. Functional Requirements
+4. Interface Requirements
+5. Non-Functional Requirements
+6. Data Requirements
+7. Design Constraints
+8. Verification and Acceptance Criteria
+9. Appendices
+
 ## Requirements
 
 - Node.js and npm
@@ -28,7 +40,7 @@ Open the local URL printed by Zudoku in the terminal.
 npm run build
 ```
 
-The generated site is written to `dist/`. To serve that build locally, run:
+The generated site is written to `dist/ai-article-platform/` for GitHub Pages. To serve that build locally, run:
 
 ```bash
 npm run preview

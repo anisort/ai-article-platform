@@ -1,4 +1,4 @@
-﻿import type { ZudokuConfig } from "zudoku";
+import type { ZudokuConfig } from "zudoku";
 
 const config: ZudokuConfig = {
   basePath: "/ai-article-platform",
@@ -16,12 +16,12 @@ const config: ZudokuConfig = {
       label: "Software Requirements Specification",
       items: [
         "/srs/introduction",
-        "/srs/overall-description",
+        "/srs/general-description",
         "/srs/functional-requirements",
-        "/srs/external-interface-requirements",
+        "/srs/interface-requirements",
         "/srs/non-functional-requirements",
         "/srs/data-requirements",
-        "/srs/design-and-implementation-constraints",
+        "/srs/design-constraints",
         "/srs/verification-and-acceptance-criteria",
         "/srs/appendices",
       ],
@@ -31,4 +31,3 @@ const config: ZudokuConfig = {
 };
 
 export default config;
-
